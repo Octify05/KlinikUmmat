@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Member - Klinik Ummat</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .dashboard-nav {
+            background: white;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .user-welcome {
+            background: linear-gradient(to right, var(--green-dark), var(--green));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 20px rgba(32, 168, 107, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header small">
+        <div class="container header-inner">
+            <a href="index.html"><img src="logo (2).png" alt="Logo Klinik Ummat" class="logo"></a>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <span style="font-weight: 600; color: var(--green-dark);">Hi, Member</span>
+                <a href="login.html" class="btn"
+                    style="padding: 0.5rem 1rem; font-size: 0.9rem; background: #e53e3e;">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="user-welcome">
+            <h1 style="margin: 0; font-size: 1.8rem;">Selamat Datang di Dashboard Member</h1>
+            <p style="opacity: 0.9; margin-top: 0.5rem;">Akses layanan kesehatan dan pembelian obat dengan mudah.</p>
+        </div>
+
+        <!-- TABS for Dashboard Features -->
+        <div class="forms-tabs">
+            <div style="display: flex; gap: 1rem; border-bottom: 2px solid #eee; margin-bottom: 1.5rem;">
+                <button class="tab-link active" data-tab="purchasing-tab"
+                    style="padding: 10px 20px; cursor: pointer; border: none; background: none; font-weight: bold; color: var(--green-dark); border-bottom: 3px solid var(--green);">Pembelian
+                    Obat</button>
+                <button class="tab-link" data-tab="history-tab"
+                    style="padding: 10px 20px; cursor: pointer; border: none; background: none; font-weight: bold; color: #888;">Riwayat
+                    Pesanan</button>
+            </div>
+
+            <!-- PURCHASING FORM  -->
+            <div id="purchasing-tab" class="tab-content active" style="display: block;">
+                <h2 style="margin-bottom: 1rem;">Form Pembelian Obat & Vitamin</h2>
+                <form class="sample-form" id="purchasing-form">
+                    <fieldset>
+                        <legend>Pilih Item</legend>
+                        <label for="item-select">Produk</label>
+                        <select id="item-select" name="item">
+                            <option value="0" data-price="0">-- Pilih Produk --</option>
+                            <option value="Vitamin C" data-price="50000">Vitamin C (Rp 50.000)</option>
+                            <option value="Vitamin D3" data-price="75000">Vitamin D3 (Rp 75.000)</option>
+                            <option value="Masker Medis" data-price="25000">Masker Medis Box (Rp 25.000)</option>
+                            <option value="Hand Sanitizer" data-price="15000">Hand Sanitizer 100ml (Rp 15.000)</option>
+                            <option value="Paracetamol" data-price="10000">Paracetamol Strip (Rp 10.000)</option>
+                        </select>
+
+                        <label for="quantity">Jumlah</label>
+                        <input type="number" id="quantity" name="quantity" min="1" value="1" disabled>
+
+                        <div
+                            style="margin-top: 1rem; padding: 1rem; background-color: var(--card); border-radius: 8px;">
+                            <h3 style="margin: 0;">Total Harga: <span id="total-price"
+                                    style="color: var(--green-dark);">Rp 0</span></h3>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Metode Pembayaran</legend>
+                        <label><input type="radio" name="payment" value="transfer" checked> Transfer Bank</label>
+                        <label><input type="radio" name="payment" value="cod"> COD (Bayar di Tempat)</label>
+                    </fieldset>
+
+                    <div style="margin: 1rem 0;">
+                        <label><input type="checkbox" id="confirm-check" required> Saya memastikan pesanan sudah
+                            benar</label>
+                    </div>
+
+                    <button type="button" class="btn" id="purchase-btn" style="margin-top: 1rem; width: 100%;">Pesan
+                        Sekarang</button>
+                </form>
+            </div>
+
+            <div id="history-tab" class="tab-content" style="display: none;">
+                <div style="padding: 3rem; text-align: center; color: #888; background: #f9f9f9; border-radius: 12px;">
+                    <p>Belum ada riwayat pesanan.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer small">
+        <div class="container footer-inner">
+            <p>Contact center: +62-811-711-0079</p>
+        </div>
+    </footer>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+    <script>
+        $('.tab-link').click(function () {
+            $('.tab-link').removeClass('active').css({ 'color': '#888', 'border-bottom': 'none' });
+            $(this).addClass('active').css({ 'color': 'var(--green-dark)', 'border-bottom': '3px solid var(--green)' });
+            $('.tab-content').hide();
+            $('#' + $(this).data('tab')).fadeIn();
+        });
+    </script>
+</body>
+
+</html>

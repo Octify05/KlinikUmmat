@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Klinik Ummat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header small">
+    <div class="container header-inner"
+      style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <a href="index.html"><img src="logo (2).png" alt="Logo Klinik Ummat" class="logo"></a>
+      <a href="index.html"
+        style="color: var(--green-dark); display: flex; align-items: center; gap: 0.5rem; text-decoration: none; font-weight: 600;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        Home
+      </a>
+    </div>
+  </header>
+  <main class="container center">
+    <h1>Login</h1>
+    <form class="auth-form" id="login-form" action="#" method="post">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+      <button type="submit" class="btn">Masuk</button>
+
+      <div style="margin-top: 1rem; text-align: center; font-size: 0.9rem;">
+        <p><a href="forgot_password.html" style="color: var(--green-dark);">Lupa Password?</a></p>
+        <p>Belum punya akun? <a href="register.html" style="font-weight: bold; color: var(--green);">Daftar disini</a>
+        </p>
+      </div>
+    </form>
+  </main>
+  <footer class="site-footer small">
+    <div class="container footer-inner">
+      <p>Contact center: +62-811-711-0079</p>
+    </div>
+  </footer>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>
